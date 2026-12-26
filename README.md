@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | [DualScreenSwap](DualScreenSwap/README.md) | 快速交换两块显示器上各自最靠前的普通应用窗口 | Windows 10 / 11，.NET Framework 4.8 或 4.8.1 |
 | [DouyinLiveClean](DouyinLiveClean/README.md) | 进入抖音直播间后关闭弹幕、屏蔽礼物特效、选择最高可用画质，并进入网页全屏、收起聊天栏、隐藏底部礼物栏 | 安装了 Tampermonkey 的浏览器 |
+| [Progress](Progress/README.md) | 用 Skill 盘点、规范和维护项目进度，在本地看板查看当前项目 | Codex、Node.js 24.16.0（实测），Git 可选 |
 
 ## 目录
 
@@ -22,6 +23,13 @@ MiniTools/
 │   ├── VALIDATION.md
 │   ├── tests/
 │   └── bin/Release/                 # 本地可运行程序及配置
+├── Progress/
+│   ├── README.md                    # 使用方法、项目蓝图和验证结果
+│   ├── SKILL.md                     # Skill 入口与标准化流程
+│   ├── references/progress-rules.md # 进度管理规范
+│   ├── scripts/                     # 项目读取与本地服务
+│   ├── dashboard/                   # 看板页面
+│   └── tests/
 └── DouyinLiveClean/
     ├── README.md
     ├── douyin-live-clean.user.js
@@ -86,6 +94,16 @@ node .\DouyinLiveClean\tests\test-native-api.cjs
 ```
 
 v1.4.4 已通过 JavaScript 语法检查及 **43 项受控回归测试**，新增两个入口下礼物栏独立挂载、延迟加载、作用范围及离开后恢复的验证。真实 Edge 已复现独立挂载礼物栏残留，并验证补充样式后隐藏且无留白；另在两个直播间初始化注入完整脚本，确认 Y 网页全屏及 Esc 退出后的普通布局均隐藏底栏，原生设置和播放器控件正常。原有三项功能已获用户实际使用的良好反馈；尚未覆盖油猴扩展安装、登录会话及 `follow/live` 真实入口。自动更新已核对元数据和 Raw 文件，尚未在油猴中实际验证更新流程。脚本依赖抖音内部接口，网页改版可能需要适配；画质选择和网页全屏遵守页面已有权限限制。详细行为、排查方式和来源见[工具 README](DouyinLiveClean/README.md)。
+
+## 项目进度管理
+
+在 Codex 中引用 [Progress Skill](Progress/SKILL.md)，指定目标项目即可盘点进度或预演标准化改造。也可以独立启动只读看板。以下用同级目录中的 Hunter 举例，项目路径可替换。
+
+```powershell
+node .\Progress\scripts\dashboard.mjs ..\hunter
+```
+
+在浏览器中打开终端输出的本地地址，按 Ctrl+C 停止服务。无需安装 npm 依赖。详见[使用方法与验证结果](Progress/README.md)和[进度管理规范](Progress/references/progress-rules.md)。
 
 ## 协作与许可
 

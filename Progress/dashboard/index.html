@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress · 项目看板</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#087e71"/>
+        <path d="M8 22v-5m7 5V12m7 10V7" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <strong>Progress</strong>
+      <span class="label">项目看板</span>
+      <span id="sync" role="status">读取中</span>
+      <button id="reload" aria-label="立即刷新" title="立即刷新">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.2 8.2 0 1 0-.8 6M20 4v6h-6"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap"></main>
+</body>
+</html>
